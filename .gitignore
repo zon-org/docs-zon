@@ -1,0 +1,7 @@
+# Shared agent config (source: https://github.com/zon-org/agent-config; run its scripts/sync.ps1)
+.agents/
+AGENTS.MD
+
+# OS
+.DS_Store
+Thumbs.db
