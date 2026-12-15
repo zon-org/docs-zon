@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huella Córdoba · Mockup v7 (preliminar)</title>
+<meta name="claude:search" content="Mockup preliminar de una calculadora de huella de carbono para empresas, con una empresa de ejemplo ficticia. Carga de boletas de luz y gas (una o varias mensuales), encuesta de movilidad de alcance 3, panel con gráficos, ranking anonimizado, bandeja, auditoría, observatorio y factores de emisión editables. Estilo verde suave de ZON, modo claro y oscuro.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f8f5;--sf:#fbfefd;--soft:#e4f0eb;--fg:#2a4541;--mut:#5c7771;--line:#d3e4de;--acc:#13705a;--on:#fff;--c1:#2f9e7a;--c2:#d9a23a;--c3:#6f86d6;--err:#b3473f;--warn:#9a6a14;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b19;--sf:#1a2421;--soft:#202c28;--fg:#d7e3df;--mut:#8aa098;--line:#2a3833;--acc:#5fd3ac;--on:#0f1b17;--c1:#5fd3ac;--c2:#e6b655;--c3:#8fa3e8;--err:#e8877e;--warn:#e0b45c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141b19;--sf:#1a2421;--soft:#202c28;--fg:#d7e3df;--mut:#8aa098;--line:#2a3833;--acc:#5fd3ac;--on:#0f1b17;--c1:#5fd3ac;--c2:#e6b655;--c3:#8fa3e8;--err:#e8877e;--warn:#e0b45c;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:400 15px/1.5 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+h1{font-size:clamp(1.6rem,4vw,2.1rem)}h2{font-size:1rem}
+p{margin:0}a{color:inherit}
+.mono,.k,th,.chip,.tag{font-family:"Space Mono",ui-monospace,Menlo,monospace}
+.mut{color:var(--mut)}.sm{font-size:.85rem}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+.pre{background:var(--soft);color:var(--mut);border-bottom:1px solid var(--line);font:.72rem/1 "Space Mono",monospace;text-align:center;padding:7px 10px;letter-spacing:.03em}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:11px clamp(16px,4vw,40px);flex-wrap:wrap}
+.brand{font:700 .92rem "Space Mono",monospace;letter-spacing:.06em;text-decoration:none;color:var(--acc)}
+.tag{font-size:.68rem;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--mut);white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1}
+nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--mut);white-space:nowrap}
+nav a:hover{color:var(--fg)}nav a[aria-current="page"]{color:var(--fg);background:var(--soft);font-weight:600}
+body[data-role="e"] nav a[data-r="i"],body[data-role="i"] nav a[data-r="e"]{display:none}
+body[data-ctx="pub"] nav,body[data-ctx="pub"] .priv{display:none}
+body[data-ctx="pub"] .hdr{justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.seg label{background:none;border:0;padding:6px 12px;cursor:pointer;color:var(--mut);font-size:.88rem}
+.seg button[aria-pressed="true"],.seg label:has(input:checked){background:var(--soft);color:var(--fg);font-weight:600}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.iconbtn{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--mut)}
+.wrap{max-width:1120px;margin:0 auto;padding:30px clamp(16px,4vw,40px) 56px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:.55rem 1rem;border-radius:8px;border:1px solid var(--line);background:var(--sf);cursor:pointer;font-weight:500;text-decoration:none}
+.btn.p{background:var(--acc);color:var(--on);border-color:var(--acc)}.btn.s{padding:.28rem .65rem;font-size:.84rem}.btn.d{color:var(--err)}
+.btn:hover{filter:brightness(.97)}.btn[disabled]{opacity:.45;cursor:default}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--sf)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:14px}
+.k{font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.big{font-size:2rem;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:6px}
+.auth{max-width:420px;margin:0 auto}
+.auth .card{margin-top:18px;display:grid;gap:14px}
+.f{display:grid;gap:5px}
+label.l,.f>label{font-size:.78rem;color:var(--mut)}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=checkbox],input[type=radio]{width:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.err{color:var(--err);font-size:.85rem}
+.prog{display:flex;gap:6px}.prog i{flex:1;height:3px;background:var(--line);border-radius:2px}.prog i.on{background:var(--acc)}
+details{border-top:1px solid var(--line);padding:13px 0}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}details p{margin-top:8px;color:var(--mut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
+.tabs button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--soft);font-weight:600;border-color:var(--acc)}
+.two{display:grid;gap:16px;grid-template-columns:2fr 1fr}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.drop{display:grid;gap:4px;justify-items:center;text-align:center;border:1.5px dashed var(--c1);border-radius:12px;padding:22px;cursor:pointer;background:var(--soft)}
+.drop:hover{filter:brightness(.97)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:.68rem;text-align:left;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:400}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}td input,td select{padding:.35rem .5rem;min-width:70px}
+.chip{font-size:.68rem;border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap;color:var(--mut);display:inline-block}
+.chip.ok{color:var(--c1);border-color:var(--c1)}.chip.w{color:var(--warn);border-color:var(--warn)}.chip.b{color:var(--c3);border-color:var(--c3)}.chip.e{color:var(--err);border-color:var(--err)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.leg{display:grid;gap:8px;font-size:.9rem}.leg div{display:flex;justify-content:space-between;gap:8px}
+.donut{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr 74px;gap:10px;align-items:center;padding:5px 0;font-size:.88rem}
+.hb .tr{height:9px;background:var(--soft);border-radius:99px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:99px;background:var(--c1)}
+.hb .v{text-align:right;font-family:"Space Mono",monospace;font-size:.8rem}
+.mb{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:10px}.mb div{flex:1;display:grid;gap:4px;justify-items:center;align-content:end;height:100%}.mb i{display:block;width:100%;background:var(--c1);border-radius:4px 4px 0 0;min-height:2px}.mb span{font-size:.66rem;color:var(--mut)}
+.rk{display:grid;grid-template-columns:28px minmax(110px,170px) 1fr 80px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rk .tr{height:9px;background:var(--soft);border-radius:99px;overflow:hidden}.rk .tr i{display:block;height:100%;background:var(--mut);border-radius:99px}
+.rk.me{background:var(--soft);margin:0 -10px;padding:9px 10px;border-radius:8px}.rk.me .tr i{background:var(--c1)}
+.filters{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end;margin-bottom:16px}
+.ck{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.mixg{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}.mixg div{display:grid;gap:3px}.mixg span{font-size:.7rem;color:var(--mut)}
+dialog{background:var(--sf);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(10,20,17,.5)}dialog form{display:grid;gap:12px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.spot{position:fixed;z-index:90;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,20,17,.55);pointer-events:none;transition:all .25s}
+.block{position:fixed;inset:0;z-index:89}
+.tip{position:fixed;z-index:91;width:min(300px,88vw);background:var(--sf);border:1px solid var(--acc);border-radius:12px;padding:14px;display:grid;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:95;font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:16px clamp(16px,4vw,40px);text-align:center;color:var(--mut);font:.7rem "Space Mono",monospace}
+</style>
+</head>
+<body data-ctx="pub" data-role="e">
+<div class="pre">PRELIMINAR · EL DISEÑO NO ES DEFINITIVO · DATOS DE EJEMPLO</div>
+<header class="hdr">
+  <a class="brand" href="#login">HUELLA·CBA</a><span class="tag">v0.7 preliminar</span>
+  <nav class="priv" aria-label="Principal"><a data-r="e" href="#panel" data-s="panel">Panel</a><a data-r="e" href="#datos" data-s="datos">Datos</a><a data-r="e" href="#movilidad" data-s="movilidad">Movilidad</a><a data-r="i" href="#bandeja" data-s="bandeja">Bandeja</a><a data-r="i" href="#observatorio" data-s="observatorio">Observatorio</a><a data-r="i" href="#factores" data-s="factores">Factores</a><a href="#ranking" data-s="ranking">Ranking</a></nav>
+  <span class="seg priv" role="group" aria-label="Vista"><button id="rl-e" aria-pressed="true">Empresa</button><button id="rl-i" aria-pressed="false">Técnico</button></span>
+  <a class="priv sm mut" href="#login">Salir</a>
+  <button class="iconbtn" id="theme" aria-label="Cambiar tema claro u oscuro">◐ Tema</button>
+</header>
+<main>
+
+<section id="s-login" class="screen"><div class="wrap auth">
+  <h1>Ingresar</h1><p class="mut" style="margin-top:6px">Elegí cómo vas a ingresar.</p><span class="seg" role="group" aria-label="Tipo de cuenta" style="margin-top:14px"><button id="lg-e" aria-pressed="true">Empresa</button><button id="lg-t" aria-pressed="false">Técnico bioambiental</button></span>
+  <div class="card">
+    <div class="f"><label for="l-m">Email</label><input id="l-m" type="email" value="juan.perez@empresa-demo.com"></div>
+    <div class="f"><label for="l-p">Contraseña</label><input id="l-p" type="password" value="contraseña123"></div>
+    <a class="sm mut" href="#login">Olvidé mi contraseña</a>
+    <a class="btn p" id="lg-go" href="#panel" style="justify-content:center">Ingresar →</a>
+  </div>
+  <p class="sm mut" id="lg-new" style="margin-top:16px;text-align:center">¿Primera vez? <a href="#registro"><strong>Crear cuenta de empresa</strong></a></p><p class="sm mut" id="lg-tec" hidden style="margin-top:16px;text-align:center">Las cuentas de técnicos las crea el ITEC.</p>
+</div></section>
+
+<section id="s-registro" class="screen" hidden><div class="wrap auth">
+  <h1>Crear cuenta</h1>
+  <div class="prog" style="margin-top:14px"><i class="on"></i><i id="pg2"></i></div>
+  <p class="k" id="rs" style="margin-top:8px">Paso 1 de 2 · Empresa</p><p class="sm mut" style="margin-top:4px">Registro para empresas. Los técnicos reciben su acceso del ITEC.</p>
+  <div class="card">
+    <div id="r1" style="display:grid;gap:14px">
+      <div class="f"><label for="r-n">Razón social</label><input id="r-n" placeholder="John Doe S.A."></div>
+      <div class="f"><label for="r-c">CUIT</label><input id="r-c" placeholder="30-00000000-0"></div>
+      <div class="f"><label for="r-s">Sector</label><select id="r-s"><option>Servicios</option><option>Metalmecánica</option><option>Alimentos y bebidas</option><option>Automotriz</option><option>Construcción</option><option>Comercio</option></select></div>
+      <div class="f"><label for="r-t">Tamaño (Certificado MiPyME)</label><select id="r-t"><option>Micro</option><option selected>Pequeña</option><option>Mediana</option><option>Grande</option></select></div>
+      <button class="btn p" id="rn" style="justify-content:center">Siguiente →</button>
+    </div>
+    <div id="r2" hidden style="display:grid;gap:14px">
+      <div class="f"><label for="r-d">Dirección</label><input id="r-d"></div>
+      <div class="dg"><div class="f"><label for="r-k">Contacto</label><input id="r-k"></div><div class="f"><label for="r-f">Teléfono</label><input id="r-f"></div></div>
+      <div class="f"><label for="r-m">Email</label><input id="r-m" type="email"></div>
+      <div class="f"><label for="r-p">Contraseña</label><input id="r-p" type="password"></div>
+      <label class="chk"><input type="checkbox" id="r-ok"><span>Acepto los <a href="#terminos"><strong>términos y condiciones</strong></a>.</span></label>
+      <p class="err" id="r-e" hidden>Tenés que aceptar los términos para continuar.</p>
+      <div class="row" style="justify-content:space-between"><button class="btn" id="rb">← Atrás</button><button class="btn p" id="rc">Crear cuenta</button></div>
+    </div>
+  </div>
+  <p class="sm mut" style="margin-top:16px;text-align:center">¿Ya tenés cuenta? <a href="#login"><strong>Ingresar</strong></a></p>
+</div></section>
+
+<section id="s-terminos" class="screen" hidden><div class="wrap auth" style="max-width:640px">
+  <h1>Términos y condiciones</h1><p class="mut sm" style="margin:6px 0 20px">Texto de ejemplo. Falta revisión legal.</p>
+  <details open><summary>1. Uso del servicio</summary><p>La plataforma estima la huella de carbono con los datos que cargás. Los resultados son orientativos hasta su validación técnica.</p></details>
+  <details><summary>2. Tus datos</summary><p>Los datos son de tu empresa. Solo los ve tu equipo y el personal técnico que valida la medición.</p></details>
+  <details><summary>3. Ranking y estadísticas</summary><p>Tus resultados pueden aparecer en el ranking y en estadísticas agregadas, siempre sin identificar a la empresa.</p></details>
+  <details><summary>4. Responsabilidad</summary><p>Sos responsable de la veracidad de los datos y de la evidencia que adjuntás.</p></details>
+  <details><summary>5. Cambios y baja</summary><p>Podemos actualizar estos términos avisándote. Podés pedir la baja en cualquier momento.</p></details>
+  <div class="row" style="margin-top:20px;justify-content:flex-start"><a class="btn p" href="#registro">← Volver al registro</a></div>
+</div></section>
+
+<section id="s-panel" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k" id="p-per"></p><h1>Panel</h1></div><div class="row"><button class="btn" id="p-inf">Informe PDF</button><a class="btn p" href="#datos">Continuar carga →</a></div></div>
+  <div class="card" id="tourcard" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+    <div><h2>¿Primera vez acá?</h2><p class="mut sm">Te guiamos paso a paso en la carga de datos.</p></div>
+    <div class="row"><button class="btn s" id="tourno">Más tarde</button><button class="btn p s" id="tourgo">Empezar tour</button></div>
+  </div>
+  <div class="grid" id="p-kpi"></div>
+  <div class="g2">
+    <div class="card"><h2>Por alcance</h2><div class="donut" style="margin-top:12px" id="p-don"></div></div>
+    <div class="card"><h2>Por fuente</h2><div style="margin-top:8px" id="p-src"></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h2>Electricidad por mes <span class="mut sm">kg CO₂e</span></h2><div class="mb" id="p-mon"></div></div>
+    <div class="card"><h2>Compensación y mejoras</h2><p class="big" id="p-arb"></p><p class="sm mut">árboles nativos para compensar el período</p>
+      <p style="margin-top:12px" class="row" ><span class="chip">Transporte público</span><span class="chip">Apagar equipos</span><span class="chip">Separar residuos</span><span class="chip">Capacitar proveedores</span></p></div>
+  </div>
+</div></section>
+
+<section id="s-datos" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k">John Doe S.A. · Agosto 2024 · Guardado automático</p><h1>Carga de datos</h1></div><button class="btn s" id="tour2">Tour guiado</button></div>
+  <div class="tabs" id="t-tabs" role="tablist"></div>
+  <div class="two">
+    <div class="card" id="d-body"></div>
+    <div style="display:grid;gap:14px;align-self:start"><div class="card" id="t-est"></div><div class="card" id="t-send"><p class="sm mut">Al enviar, el ITEC revisa y valida tus datos.</p><button class="btn p" id="d-send" style="margin-top:10px;width:100%;justify-content:center">Enviar a validar</button></div></div>
+  </div>
+</div></section>
+
+<section id="s-movilidad" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k">Alcance 3</p><h1>Movilidad</h1></div><span class="tag">Encuesta externa</span></div>
+  <div class="grid" id="m-cards"></div>
+  <div class="card" style="margin-top:14px"><h2>Preguntas de la encuesta</h2><p class="row" style="justify-content:flex-start;margin-top:10px"><span class="chip">Tipo de vehículo</span><span class="chip">Año</span><span class="chip">Combustible</span><span class="chip">Km por mes</span><span class="chip">Consumo por mes</span></p></div>
+  <div class="card tw" style="margin-top:14px;padding:8px 14px"><table><thead><tr><th>Origen</th><th>Vehículo</th><th>Combustible</th><th class="r">Resp.</th><th class="r">Km/mes</th><th class="r">Consumo</th><th class="r">kg CO₂e</th></tr></thead><tbody id="m-body"></tbody></table></div>
+</div></section>
+
+<section id="s-ranking" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k">Datos ilustrativos · t CO₂e por año</p><h1>Ranking</h1></div><span class="tag">Anonimizado</span></div>
+  <div class="filters">
+    <div class="f"><label for="k-s">Sector</label><select id="k-s"><option>Todos</option><option>Servicios</option><option>Metalmecánica</option><option>Alimentos y bebidas</option><option>Automotriz</option><option>Construcción</option><option>Comercio</option></select></div>
+    <div class="f"><label for="k-t">Tamaño</label><select id="k-t"><option>Todos</option><option>Micro</option><option>Pequeña</option><option>Mediana</option><option>Grande</option></select></div>
+    <div class="f"><label for="k-o">Orden</label><select id="k-o"><option value="d">Más emiten primero</option><option value="a">Menos emiten primero</option></select></div>
+  </div>
+  <div class="card"><p class="sm" id="k-me" style="margin-bottom:8px"></p><div id="k-list"></div></div>
+  <p class="sm mut" style="margin-top:12px">Las demás empresas se muestran sin nombre. Tu empresa figura anualizada.</p>
+</div></section>
+
+<section id="s-bandeja" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k">Vista ITEC</p><h1>Bandeja</h1></div></div>
+  <div class="filters"><div class="f"><label for="b-q">Buscar</label><input id="b-q" placeholder="Empresa"></div><div class="f"><label for="b-e">Estado</label><select id="b-e"><option>Todos</option><option>Borrador</option><option>Enviada</option><option>En revisión</option><option>Devuelta</option><option>Emitida</option></select></div></div>
+  <div class="card tw" style="padding:6px 14px"><table><thead><tr><th>Empresa</th><th>Sector</th><th>Tamaño</th><th>Período</th><th>Estado</th><th class="r">t CO₂e</th><th></th></tr></thead><tbody id="b-body"></tbody></table></div>
+</div></section>
+
+<section id="s-auditoria" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k">Vista ITEC · <span id="a-st"></span></p><h1>John Doe S.A. · Agosto 2024</h1></div><a class="btn s" href="#bandeja">← Bandeja</a></div>
+  <div class="g2" style="margin-top:0"><div class="card"><h2>Controles automáticos</h2><div id="a-ck" style="margin-top:8px"></div></div><div class="card"><h2>Resumen</h2><div id="a-sum" style="margin-top:10px"></div></div></div>
+  <div class="card tw" style="margin-top:14px;padding:6px 14px"><table><thead><tr><th>Fuente</th><th>Detalle</th><th class="r">kg CO₂e</th><th>Evidencia</th><th>Dato</th><th><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="a-all" aria-label="Observar todas las líneas">Todas</label></th></tr></thead><tbody id="a-body"></tbody></table></div>
+  <div class="card" style="margin-top:14px"><div class="f"><label for="a-c">Comentarios para la empresa</label><textarea id="a-c" rows="2"></textarea></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="a-dev">Devolver con observaciones</button><button class="btn p" id="a-ok">Aprobar y emitir</button></div></div>
+</div></section>
+
+<section id="s-observatorio" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k">Vista ITEC · Datos ilustrativos 2024</p><h1>Observatorio</h1></div><button class="btn" id="o-exp">Exportar vista anonimizada</button></div>
+  <div class="grid"><div class="card"><p class="k">Emisiones reportadas</p><p class="big">48.210</p><p class="sm mut">t CO₂e</p></div><div class="card"><p class="k">Empresas con medición emitida</p><p class="big">118</p></div><div class="card"><p class="k">Promedio por empresa</p><p class="big">409</p><p class="sm mut">t CO₂e</p></div></div>
+  <div class="g2"><div class="card"><h2>Por sector</h2><div id="o-sec" style="margin-top:8px"></div></div><div class="card"><h2>Por tamaño</h2><div id="o-tam" style="margin-top:8px"></div></div></div>
+  <div class="g2"><div class="card"><h2>Por alcance</h2><div class="donut" style="margin-top:12px" id="o-al"></div></div><div class="card"><h2>Transición energética</h2><div class="donut" style="margin-top:12px" id="o-ren"></div></div></div>
+</div></section>
+
+<section id="s-factores" class="screen" hidden><div class="wrap">
+  <div class="head"><div><p class="k">Vista ITEC · Vigente <span id="fv-ver">v2026.1</span></p><h1>Factores de emisión</h1></div>
+    <div class="row"><span class="sm mut" id="f-pend">Sin cambios</span><button class="btn" id="f-pub">Publicar versión</button><button class="btn p" id="f-new">+ Nuevo factor</button></div></div>
+  <div class="g2" style="margin:0 0 14px"><div class="card"><h2>Potencial de calentamiento (GWP)</h2><div class="dg" style="margin-top:10px"><div class="f"><label for="gw1">CH₄</label><input id="gw1" inputmode="decimal"></div><div class="f"><label for="gw2">N₂O</label><input id="gw2" inputmode="decimal"></div></div></div>
+  <div class="card"><h2>Factor eléctrico mensual <span class="mut sm">kg CO₂e/kWh</span></h2><div class="mixg" id="f-mix" style="margin-top:10px"></div></div></div>
+  <div class="card tw" style="padding:6px 14px"><table><thead><tr><th>Factor</th><th>Categoría</th><th class="r">CO₂</th><th class="r">CH₄ g</th><th class="r">N₂O g</th><th class="r">CO₂e</th><th>Unidad</th><th>Fuente</th><th></th></tr></thead><tbody id="f-body"></tbody></table></div>
+</div></section>
+</main>
+<footer>HUELLA·CBA · v0.7 · Mockup preliminar, no definitivo</footer>
+
+<dialog id="fd"><form method="dialog">
+  <h2 id="fd-t">Nuevo factor</h2>
+  <div class="f"><label for="fn">Nombre</label><input id="fn"></div>
+  <div class="dg"><div class="f"><label for="fa">Categoría</label><select id="fa"><option>Combustible</option><option>Refrigerante</option><option>Residuo</option><option>Otro</option></select></div><div class="f"><label for="fu">Unidad</label><input id="fu" placeholder="L, m³, kg"></div>
+  <div class="f"><label for="fx">CO₂ (kg/unidad)</label><input id="fx" inputmode="decimal"></div><div class="f"><label for="fy">Año</label><input id="fy" inputmode="numeric"></div>
+  <div class="f"><label for="fh">CH₄ (g/unidad)</label><input id="fh" inputmode="decimal"></div><div class="f"><label for="fo">N₂O (g/unidad)</label><input id="fo" inputmode="decimal"></div></div>
+  <div class="f"><label for="fs">Fuente</label><input id="fs" placeholder="EPA, DEFRA…"></div>
+  <p class="err" id="fe" hidden>Completá nombre, unidad y CO₂ numérico.</p>
+  <div class="row"><button class="btn" value="x">Cancelar</button><button class="btn p" type="button" id="fsave">Guardar</button></div>
+</form></dialog>
+<dialog id="dd"><form method="dialog"><h2>¿Eliminar factor?</h2><p class="mut" id="dd-t"></p>
+  <div class="row"><button class="btn" value="x">Cancelar</button><button class="btn p" type="button" id="dyes" style="background:var(--err);border-color:var(--err);color:#fff">Eliminar</button></div></form></dialog>
+<dialog id="ed"><form method="dialog"><h2>Estimar por equipos</h2><p class="mut sm">Si no tenés boleta, calculamos el consumo mensual con los equipos.</p>
+  <div class="dg"><div class="f"><label for="eq-q">Cantidad</label><input id="eq-q" inputmode="decimal" value="10"></div><div class="f"><label for="eq-p" id="eq-pl">Potencia (W)</label><input id="eq-p" inputmode="decimal" value="10"></div>
+  <div class="f"><label for="eq-h">Horas por día</label><input id="eq-h" inputmode="decimal" value="8"></div><div class="f"><label for="eq-d">Días por mes</label><input id="eq-d" inputmode="decimal" value="20"></div></div>
+  <p>Consumo estimado: <strong id="eq-r"></strong></p>
+  <div class="row"><button class="btn" value="x">Cancelar</button><button class="btn p" type="button" id="eq-ok">Usar este consumo</button></div></form></dialog>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var fmt=function(n,d){return n.toLocaleString('es-AR',{maximumFractionDigits:d==null?1:d})};
+var num=function(v){return parseFloat(String(v).replace(',','.'))||0};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+var MIX=[.443,.473,.476,.406,.478,.449,.498,.481,.45,.45,.45,.45];
+var GWP={ch4:21,n2o:310};
+var F=[{n:'Gas natural',c:'Combustible',co2:1.9225,ch4:.0364,n2o:.0035,u:'m³',s:'EPA',y:2023},{n:'Nafta',c:'Combustible',co2:2.319,ch4:0,n2o:0,u:'L',s:'EPA',y:2023},{n:'Diésel',c:'Combustible',co2:2.697,ch4:.108,n2o:.021,u:'L',s:'EPA',y:2023},{n:'GNC',c:'Combustible',co2:1.923,ch4:0,n2o:0,u:'m³',s:'EPA',y:2023},{n:'Queroseno',c:'Combustible',co2:2.681,ch4:.108,n2o:.021,u:'L',s:'EPA',y:2023},{n:'Refrigerante R507',c:'Refrigerante',co2:3985,ch4:0,n2o:0,u:'kg',s:'IPCC AR4',y:2007},{n:'Plásticos mixtos · reciclado',c:'Residuo',co2:.2425,ch4:0,n2o:0,u:'kg',s:'EPA',y:2023},{n:'Orgánicos mixtos · relleno',c:'Residuo',co2:.5291,ch4:0,n2o:0,u:'kg',s:'EPA',y:2023},{n:'Papel mixto · reciclado',c:'Residuo',co2:.0331,ch4:0,n2o:0,u:'kg',s:'EPA',y:2023}];
+var co2e=function(f){return f.co2+f.ch4/1000*GWP.ch4+f.n2o/1000*GWP.n2o};
+var fac=function(n){return F.filter(function(f){return f.n===n})[0]};
+var kgOf=function(n,q){var f=fac(n);return f?q*co2e(f):0};
+var BL={luz:[{f:'epec-agosto-2024.pdf',m:7,q:588}],gas:[]};
+var O=[{g:'Flota propia',sc:1,d:'Utilitario A · retiro de insumos',f:'Nafta',q:126,ev:'Ticket'},{g:'Flota propia',sc:1,d:'Utilitario B · visitas a clientes',f:'GNC',q:134.62,ev:'Ticket'},{g:'Residuos',sc:3,d:'Recolector A · plásticos',f:'Plásticos mixtos · reciclado',q:1,ev:'Planilla'},{g:'Residuos',sc:3,d:'Recolector B · orgánicos',f:'Orgánicos mixtos · relleno',q:1.5,ev:'Planilla'},{g:'Residuos',sc:3,d:'Recolector A · papel',f:'Papel mixto · reciclado',q:2,ev:'Planilla'}];
+var S=[['emp','Auto','Nafta',120,10],['emp','Auto','Nafta',340,51],['emp','Auto','Nafta',300,35],['emp','Auto','GNC',600,45],['emp','Auto','GNC',680,61],['emp','Auto','GNC',880,66],['prov','Camión pesado','Diésel',400,129],['prov','Furgón','Diésel',220,12],['prov','Camión pesado','Diésel',883,204.59]].map(function(r){return{o:r[0],v:r[1],f:r[2],km:r[3],q:r[4]}});
+var tab=0,mode={luz:'one',gas:'one'},estado='Borrador',pend=0,ver=1,editing=-1,delIdx=-1,role='e',obs={},eqk='luz';
+var UNIT={luz:'kWh',gas:'m³'};
+
+function calc(){var L=[],s=[0,0,0,0],cat={},mon=[0,0,0,0,0,0,0,0,0,0,0,0],ms={};
+ function add(sc,c,d,kg,ev,est){L.push({sc:sc,c:c,d:d,kg:kg,ev:ev,est:est});s[sc]+=kg;cat[c]=(cat[c]||0)+kg}
+ BL.luz.forEach(function(b){var kg=b.q*MIX[b.m];mon[b.m]+=kg;ms[b.m]=1;add(2,'Electricidad',b.f+' · '+MES[b.m]+' · '+fmt(b.q,0)+' kWh',kg,b.est?'':b.f,!!b.est)});
+ BL.gas.forEach(function(b){ms[b.m]=1;add(1,'Gas',b.f+' · '+MES[b.m]+' · '+fmt(b.q,0)+' m³',kgOf('Gas natural',b.q),b.est?'':b.f,!!b.est)});
+ O.forEach(function(r){var f=fac(r.f);add(r.sc,r.g,r.d+' · '+fmt(r.q,2)+' '+(f?f.u:''),kgOf(r.f,r.q),r.ev,!r.ev)});
+ S.forEach(function(r){var f=fac(r.f);add(3,r.o==='emp'?'Movilidad empleados':'Proveedores',r.v+' · '+r.f+' · '+fmt(r.q,0)+' '+(f?f.u:''),kgOf(r.f,r.q),'Encuesta',false)});
+ var months=Math.max(1,Object.keys(ms).length),tot=s[1]+s[2]+s[3];
+ return{L:L,s:s,cat:cat,mon:mon,months:months,tot:tot,anual:months>=12?tot:tot*12/months}}
+
+/* helpers visuales */
+function donut(v,c,mid,sub){var t=v.reduce(function(a,b){return a+b},0)||1,acc=0,h='';v.forEach(function(x,i){var p=x/t*100;h+='<circle cx="21" cy="21" r="15.9155" fill="none" stroke-width="5" style="stroke:'+c[i]+'" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(25-acc)+'"/>';acc+=p});
+ return '<svg viewBox="0 0 42 42" role="img" aria-label="'+sub+'"><circle cx="21" cy="21" r="15.9155" fill="none" stroke-width="5" style="stroke:var(--soft)"/>'+h+'<text x="21" y="21.8" text-anchor="middle" font-size="5.4" font-weight="700" style="fill:var(--fg)">'+mid+'</text><text x="21" y="26.6" text-anchor="middle" font-size="2.6" style="fill:var(--mut)">'+sub+'</text></svg>'}
+function hb(l,v,mx,txt,col){return '<div class="hb"><span>'+l+'</span><div class="tr"><i style="width:'+Math.max(v/mx*100,2)+'%;'+(col?'background:'+col:'')+'"></i></div><span class="v">'+txt+'</span></div>'}
+function leg(items){return '<div class="leg">'+items.map(function(i){return '<div><span><i class="dot" style="background:'+i[0]+'"></i>'+i[1]+'</span><strong>'+i[2]+'</strong></div>'}).join('')+'</div>'}
+function chip(e){var m={'Borrador':'','Enviada':'b','En revisión':'w','Emitida':'ok','Devuelta':'e'};return '<span class="chip '+m[e]+'">'+e+'</span>'}
+var tt;function toast(t){var e=$('#toast');if(e)e.remove();e=document.createElement('div');e.id='toast';e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);clearTimeout(tt);tt=setTimeout(function(){e.remove()},2600)}
+var SC=['','var(--c1)','var(--c2)','var(--c3)'];
+
+/* tema y rol */
+try{var st=localStorage.getItem('hc-theme');if(st)document.documentElement.setAttribute('data-theme',st)}catch(e){}
+$('#theme').onclick=function(){var cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('hc-theme',n)}catch(e){}};
+function setRole(r){role=r;document.body.setAttribute('data-role',r);$('#rl-e').setAttribute('aria-pressed',r==='e');$('#rl-i').setAttribute('aria-pressed',r==='i')}
+$('#rl-e').onclick=function(){setRole('e');location.hash='#panel'};$('#rl-i').onclick=function(){setRole('i');location.hash='#bandeja'};
+
+/* login */
+function lg(t){$('#lg-e').setAttribute('aria-pressed',!t);$('#lg-t').setAttribute('aria-pressed',t);$('#lg-go').setAttribute('href',t?'#bandeja':'#panel');$('#l-m').value=t?'tecnico@itec-demo.com':'juan.perez@empresa-demo.com';$('#lg-new').hidden=t;$('#lg-tec').hidden=!t}
+$('#lg-e').onclick=function(){lg(false)};$('#lg-t').onclick=function(){lg(true)};
+
+/* registro */
+function rstep(n){$('#r1').hidden=n!==1;$('#r2').hidden=n!==2;$('#pg2').className=n===2?'on':'';$('#rs').textContent='Paso '+n+' de 2 · '+(n===1?'Empresa':'Contacto y acceso')}
+$('#rn').onclick=function(){rstep(2)};$('#rb').onclick=function(){rstep(1)};
+$('#rc').onclick=function(){if(!$('#r-ok').checked){$('#r-e').hidden=false;return}$('#r-e').hidden=true;location.hash='#panel'};
+
+/* panel */
+function renderPanel(){var c=calc(),t=c.tot/1000,r=ranked('Servicios','Pequeña','d');
+ $('#p-per').textContent='John Doe S.A. · Agosto 2024 · '+c.months+(c.months>1?' meses':' mes')+' con datos';
+ $('#p-kpi').innerHTML='<div class="card"><p class="k">Emisiones del período</p><p class="big">'+fmt(t,2)+'</p><p class="sm mut">t CO₂e</p></div><div class="card"><p class="k">Anualizado'+(c.months<12?' (estimado)':'')+'</p><p class="big">'+fmt(c.anual/1000,1)+'</p><p class="sm mut">t CO₂e / año</p></div><div class="card"><p class="k">Estado</p><p style="margin-top:12px">'+chip(estado)+'</p></div><div class="card"><p class="k">Puesto · Servicios, Pequeña</p><p class="big">'+r.pos+' de '+r.list.length+'</p></div>';
+ var nm=['','Directas','Energía comprada','Otras indirectas'];
+ $('#p-don').innerHTML='<div>'+donut(c.s.slice(1),[SC[1],SC[2],SC[3]],fmt(t,2)+' t','total')+'</div>'+leg([1,2,3].map(function(i){return[SC[i],'Alcance '+i+' <span class="mut">· '+nm[i]+'</span>',fmt(c.s[i]/1000,3)+' t · '+fmt(c.s[i]/(c.tot||1)*100,0)+'%']}));
+ var ks=Object.keys(c.cat).sort(function(a,b){return c.cat[b]-c.cat[a]}),mx=c.cat[ks[0]]||1;
+ $('#p-src').innerHTML=ks.map(function(k){return hb(k,c.cat[k],mx,fmt(c.cat[k],0)+' kg')}).join('');
+ var mm=Math.max.apply(null,c.mon)||1;
+ $('#p-mon').innerHTML=c.mon.map(function(v,i){return '<div><i style="height:'+(v/mm*85)+'%'+(v?'':';opacity:.25')+'"></i><span>'+MES[i]+'</span></div>'}).join('');
+ $('#p-arb').textContent=Math.round(t/0.15)}
+$('#p-inf').onclick=function(){toast(estado==='Emitida'?'Descargando informe PDF…':'El informe se habilita al emitirse')};
+
+/* datos */
+function nextFree(k){var u=BL[k].map(function(b){return b.m});for(var i=7;i<19;i++){if(u.indexOf(i%12)<0)return i%12}return 0}
+function renderD(){
+ var T=['Electricidad','Gas','Otras fuentes','Movilidad →'];
+ $('#t-tabs').innerHTML=T.map(function(x,i){return '<button role="tab" aria-selected="'+(i===tab)+'" data-t="'+i+'">'+x+'</button>'}).join('');
+ var h='';
+ if(tab<2){var k=tab?'gas':'luz',one=mode[k]==='one',rows=BL[k];
+  h='<div class="row" style="justify-content:space-between"><span class="seg"><label><input type="radio" name="md" data-a="mode" value="one"'+(one?' checked':'')+'>Una boleta</label><label><input type="radio" name="md" data-a="mode" value="multi"'+(one?'':' checked')+'>Varias (mensuales)</label></span><span class="chip">Boletas de '+(k==='luz'?'luz':'gas')+'</span></div>'
+  +'<label class="drop" id="t-drop" style="margin-top:14px"><input type="file" data-a="file" accept=".pdf,image/*" hidden'+(one?'':' multiple')+'><strong>Subir '+(one?'boleta':'boletas')+'</strong><span class="mut sm">'+(one?'PDF o foto del período':'Podés subir las 12 juntas')+' · leemos consumo y mes</span></label>'
+  +'<div class="tw" id="t-tbl" style="margin-top:12px"><table><thead><tr><th>Boleta</th><th>Mes</th><th class="r">Consumo ('+UNIT[k]+')</th><th class="r">kg CO₂e</th><th></th></tr></thead><tbody>'
+  +(rows.length?rows.map(function(b,i){var kg=k==='luz'?b.q*MIX[b.m]:kgOf('Gas natural',b.q);return '<tr><td>'+esc(b.f)+'<br>'+(b.est?'<span class="chip w">Estimada</span>':'<span class="chip ok">Primaria</span>')+(b.r?' <span class="chip">Verificar</span>':'')+'</td><td><select data-a="mes" data-i="'+i+'">'+MES.map(function(m,j){return '<option value="'+j+'"'+(j===b.m?' selected':'')+'>'+m+' 2024</option>'}).join('')+'</select></td><td class="r"><input data-a="q" data-i="'+i+'" value="'+String(b.q).replace('.',',')+'" inputmode="decimal" aria-label="Consumo"></td><td class="r mono">'+fmt(kg,1)+'</td><td><button class="btn s d" data-act="del" data-i="'+i+'" aria-label="Quitar">✕</button></td></tr>'}).join(''):'<tr><td colspan="5" class="mut">Sin boletas. Subí la primera.</td></tr>')
+  +'</tbody></table></div><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn s" data-act="add">+ Agregar mes</button><button class="btn s" data-act="est">Estimar por equipos</button><button class="btn s" data-act="ej">Cargar 12 meses de ejemplo</button></div>'}
+ else if(tab===2){
+  h='<div class="tw" id="t-tbl"><table><thead><tr><th>Tipo</th><th>Detalle</th><th class="r">Cantidad</th><th>Evidencia</th><th></th></tr></thead><tbody>'+O.map(function(r,i){var f=fac(r.f);return '<tr><td>'+r.g+'<br><span class="chip">A'+r.sc+'</span></td><td>'+esc(r.d)+'<br><span class="sm mut">'+esc(r.f)+'</span></td><td class="r mono">'+fmt(r.q,2)+' '+(f?f.u:'')+'</td><td>'+(r.ev?'<span class="chip ok">'+r.ev+'</span>':'<span class="chip w">Falta evidencia</span>')+'</td><td><button class="btn s d" data-act="odel" data-i="'+i+'" aria-label="Quitar">✕</button></td></tr>'}).join('')
+  +'</tbody></table></div><div class="dg" style="margin-top:14px"><div class="f"><label for="o-g">Tipo</label><select id="o-g"><option value="1">Combustión estacionaria</option><option value="1">Flota propia</option><option value="1">Refrigerante</option><option value="3">Residuos</option></select></div><div class="f"><label for="o-f">Factor</label><select id="o-f">'+F.map(function(f){return '<option>'+esc(f.n)+'</option>'}).join('')+'</select></div><div class="f"><label for="o-d">Detalle</label><input id="o-d"></div><div class="f"><label for="o-q">Cantidad</label><input id="o-q" inputmode="decimal"></div></div><div class="row" style="margin-top:12px"><button class="btn p s" data-act="oadd">+ Agregar fuente</button></div>'}
+ $('#d-body').innerHTML=h;
+ var c=calc();$('#t-est').innerHTML='<p class="k">Estimado en vivo</p><p class="big">'+fmt(c.tot/1000,2)+'</p><p class="sm mut">t CO₂e en el período</p><div class="leg" style="margin-top:12px">'+[1,2,3].map(function(i){return '<div><span><i class="dot" style="background:'+SC[i]+'"></i>Alcance '+i+'</span><strong>'+fmt(c.s[i]/1000,3)+' t</strong></div>'}).join('')+'</div><p class="sm mut" style="margin-top:12px">Meses de luz y gas cargados: <strong>'+c.months+' de 12</strong>'+(c.months<12?'. El resto se anualiza.':'')+'</p>';
+ $('#d-send').disabled=estado!=='Borrador'&&estado!=='Devuelta'}
+$('#t-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(+b.dataset.t===3){location.hash='#movilidad';return}tab=+b.dataset.t;renderD()});
+$('#d-body').addEventListener('change',function(e){var t=e.target,a=t.dataset.a,k=tab?'gas':'luz';
+ if(a==='mode'){mode[k]=t.value;if(t.value==='one'&&BL[k].length>1)BL[k]=BL[k].slice(0,1)}
+ else if(a==='mes')BL[k][+t.dataset.i].m=+t.value;
+ else if(a==='q'){var b=BL[k][+t.dataset.i];b.q=num(t.value);b.r=0}
+ else if(a==='file'){var fs=Array.prototype.slice.call(t.files);if(mode[k]==='one')BL[k]=[];fs.forEach(function(f,i){BL[k].push({f:f.name,m:nextFree(k),q:k==='luz'?380+(f.name.length*37%260):35+(f.name.length*7%50),r:1})});if(fs.length)toast(fs.length+' boleta'+(fs.length>1?'s':'')+' leída'+(fs.length>1?'s':'')+'. Verificá los datos.')}
+ renderD()});
+$('#d-body').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,k=tab?'gas':'luz',i=+b.dataset.i;
+ if(a==='del')BL[k].splice(i,1);
+ else if(a==='add'){if(mode[k]==='one'&&BL[k].length)return toast('Cambiá a “Varias (mensuales)” para sumar meses');BL[k].push({f:'manual',m:nextFree(k),q:0,est:1})}
+ else if(a==='ej'){mode[k]='multi';BL[k]=MES.map(function(m,j){return{f:(k==='luz'?'epec-':'ecogas-')+m.toLowerCase()+'-2024.pdf',m:j,q:k==='luz'?520+j*17%90:30+j*5%20}})}
+ else if(a==='est'){eqk=k;$('#eq-pl').textContent=k==='luz'?'Potencia (W)':'Consumo (m³/h)';$('#eq-p').value=k==='luz'?'10':'0,1';eqCalc();$('#ed').showModal()}
+ else if(a==='odel')O.splice(i,1);
+ else if(a==='oadd'){var f=fac($('#o-f').value),q=num($('#o-q').value);if(!q)return;O.push({g:$('#o-g').selectedOptions[0].text,sc:+$('#o-g').value,d:$('#o-d').value||'Sin detalle',f:f.n,q:q,ev:''})}
+ renderD()});
+function eqCalc(){var v=num($('#eq-q').value)*num($('#eq-p').value)*num($('#eq-h').value)*num($('#eq-d').value)/(eqk==='luz'?1000:1);$('#eq-r').textContent=fmt(v,1)+' '+UNIT[eqk];return v}
+['#eq-q','#eq-p','#eq-h','#eq-d'].forEach(function(s){$(s).oninput=eqCalc});
+$('#eq-ok').onclick=function(){BL[eqk].push({f:'Estimado por equipos',m:nextFree(eqk),q:Math.round(eqCalc()),est:1});$('#ed').close();renderD()};
+$('#d-send').onclick=function(){estado='Enviada';renderD();toast('Enviado. El ITEC lo revisará.')};
+
+/* movilidad */
+var SY={emp:0,prov:0};
+function renderMov(){var cnt={emp:0,prov:0};S.forEach(function(r){cnt[r.o]++});
+ $('#m-cards').innerHTML=[['emp','Empleados','Cómo llegan al trabajo'],['prov','Proveedores','Transporte de insumos']].map(function(x){return '<div class="card" style="display:grid;gap:10px"><h2>'+x[1]+'</h2><p class="sm mut">'+x[2]+'</p><div class="f"><label for="m-l-'+x[0]+'">Enlace de la encuesta</label><input id="m-l-'+x[0]+'" readonly value="https://forms.ejemplo.ar/huella-'+x[0]+'-orfeda"></div><p class="row" style="justify-content:space-between"><span><strong>'+cnt[x[0]]+'</strong> respuestas</span><span class="chip ok">Sincronizada</span></p><div class="row" style="justify-content:flex-start"><button class="btn s" data-cp="'+x[0]+'">Copiar enlace</button><button class="btn s" data-sy="'+x[0]+'">Sincronizar</button><button class="btn s" data-op="1">Abrir ↗</button></div></div>'}).join('');
+ var g={};S.forEach(function(r){var k=r.o+r.v+r.f;g[k]=g[k]||{o:r.o,v:r.v,f:r.f,n:0,km:0,q:0};g[k].n++;g[k].km+=r.km;g[k].q+=r.q});
+ $('#m-body').innerHTML=Object.keys(g).map(function(k){var r=g[k],f=fac(r.f);return '<tr><td>'+(r.o==='emp'?'Empleados':'Proveedores')+'</td><td>'+r.v+'</td><td>'+r.f+'</td><td class="r mono">'+r.n+'</td><td class="r mono">'+fmt(r.km,0)+'</td><td class="r mono">'+fmt(r.q,0)+' '+(f?f.u:'')+'</td><td class="r mono">'+fmt(kgOf(r.f,r.q),0)+'</td></tr>'}).join('')}
+$('#m-cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sy){S.push({o:b.dataset.sy,v:b.dataset.sy==='emp'?'Auto':'Furgón',f:b.dataset.sy==='emp'?'Nafta':'Diésel',km:200,q:20});toast('1 respuesta nueva sincronizada');renderMov()}
+ else if(b.dataset.cp)toast('Enlace copiado');else toast('Se abriría la encuesta externa')});
+
+/* ranking */
+var R=[['Alimentos y bebidas','Grande',3120],['Alimentos y bebidas','Mediana',740],['Alimentos y bebidas','Pequeña',88],['Metalmecánica','Grande',2860],['Metalmecánica','Mediana',205],['Metalmecánica','Mediana',310],['Metalmecánica','Pequeña',41],['Automotriz','Grande',2410],['Automotriz','Mediana',380],['Servicios','Pequeña',9],['Servicios','Pequeña',41],['Servicios','Mediana',55],['Comercio','Pequeña',24],['Construcción','Mediana',260],['Construcción','Pequeña',47]];
+function ranked(sec,tam,ord){var l=R.map(function(r){return{s:r[0],t:r[1],v:r[2]}});l.push({s:'Servicios',t:'Pequeña',v:calc().anual/1000,me:1});
+ l=l.filter(function(x){return(sec==='Todos'||x.s===sec)&&(tam==='Todos'||x.t===tam)});l.sort(function(a,b){return ord==='d'?b.v-a.v:a.v-b.v});
+ var pos=0;l.forEach(function(x,i){if(x.me)pos=i+1});return{list:l,pos:pos}}
+function renderR(){var o=ranked($('#k-s').value,$('#k-t').value,$('#k-o').value),mx=Math.max.apply(null,o.list.map(function(x){return x.v}))||1;
+ $('#k-me').innerHTML=o.pos?'Tu empresa: puesto <strong>'+o.pos+' de '+o.list.length+'</strong> en este filtro.':'Tu empresa no entra en este filtro.';
+ $('#k-list').innerHTML=o.list.length?o.list.map(function(x,i){return '<div class="rk'+(x.me?' me':'')+'"><span class="mono mut">'+(i+1)+'</span><span>'+(x.me?'<strong>Tu empresa</strong>':'Empresa anónima')+'<br><span class="sm mut">'+x.s+' · '+x.t+'</span></span><div class="tr"><i style="width:'+Math.max(x.v/mx*100,2)+'%"></i></div><span class="mono" style="text-align:right">'+fmt(x.v,x.v<100?1:0)+' t</span></div>'}).join(''):'<p class="mut">Sin empresas en este filtro.</p>'}
+['#k-s','#k-t','#k-o'].forEach(function(s){$(s).onchange=renderR});
+
+/* bandeja */
+function renderB(){var c=calc(),q=$('#b-q').value.toLowerCase(),e=$('#b-e').value;
+ var rows=[['John Doe S.A.','Servicios','Pequeña','Ago 2024',estado,c.tot/1000,1],['Metalúrgica Sierras S.A.','Metalmecánica','Mediana','2024','En revisión',412],['Alimentos del Centro','Alimentos y bebidas','Grande','2024','Emitida',3120],['Taller Norte','Automotriz','Pequeña','2024','Borrador',48],['Constructora Sur','Construcción','Mediana','2024','Devuelta',260]].filter(function(r){return(!q||r[0].toLowerCase().indexOf(q)>=0)&&(e==='Todos'||r[4]===e)});
+ $('#b-body').innerHTML=rows.length?rows.map(function(r){return '<tr><td><strong>'+r[0]+'</strong></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="mono sm">'+r[3]+'</td><td>'+chip(r[4])+'</td><td class="r mono">'+fmt(r[5],r[5]<10?2:0)+'</td><td class="r"><a class="btn s" href="#auditoria">'+(r[6]?'Revisar':'Ver')+'</a></td></tr>'}).join(''):'<tr><td colspan="7" class="mut">Sin resultados.</td></tr>'}
+$('#b-q').oninput=renderB;$('#b-e').onchange=renderB;
+
+/* auditoría */
+function renderA(){var c=calc(),prim=c.L.filter(function(l){return!l.est}).length;
+ $('#a-st').innerHTML=chip(estado);
+ var ck=[[c.months>=12?1:0,'Boletas: '+c.months+' de 12 meses'],[c.L.every(function(l){return l.ev||l.est})?1:0,'Todas las líneas tienen evidencia o están marcadas como estimadas'],[c.L.some(function(l){return l.est})?0:1,c.L.filter(function(l){return l.est}).length+' línea(s) estimada(s) o sin evidencia'],[1,'Unidades coherentes con los factores'],[1,'Sin consumos atípicos vs. el sector']];
+ $('#a-ck').innerHTML=ck.map(function(x){return '<div class="ck"><span class="chip '+(x[0]?'ok':'w')+'">'+(x[0]?'OK':'Revisar')+'</span>'+x[1]+'</div>'}).join('');
+ $('#a-sum').innerHTML=leg([1,2,3].map(function(i){return[SC[i],'Alcance '+i,fmt(c.s[i]/1000,3)+' t']}))+'<p class="sm mut" style="margin-top:12px">Calidad del dato: <strong>'+fmt(prim/c.L.length*100,0)+'%</strong> con evidencia primaria.</p>';
+ $('#a-body').innerHTML=c.L.map(function(l,i){return '<tr><td>'+l.c+' <span class="chip">A'+l.sc+'</span></td><td class="sm">'+esc(l.d)+'</td><td class="r mono">'+fmt(l.kg,1)+'</td><td class="sm">'+(l.ev?esc(l.ev):'<span class="chip w">Sin evidencia</span>')+'</td><td>'+(l.est?'<span class="chip w">Estimado</span>':'<span class="chip ok">Primario</span>')+'</td><td><input type="checkbox" data-o="'+i+'"'+(obs[i]?' checked':'')+' aria-label="Observar línea"></td></tr>'}).join('');syncAll()}
+function syncAll(){var n=calc().L.length,k=Object.keys(obs).filter(function(i){return obs[i]}).length,a=$('#a-all');a.checked=n>0&&k===n;a.indeterminate=k>0&&k<n}
+$('#a-body').addEventListener('change',function(e){obs[e.target.dataset.o]=e.target.checked;syncAll()});
+$('#a-all').onchange=function(){var on=this.checked;calc().L.forEach(function(l,i){obs[i]=on});renderA()};
+$('#a-dev').onclick=function(){estado='Devuelta';renderA();toast('Devuelta a la empresa con observaciones')};
+$('#a-ok').onclick=function(){estado='Emitida';renderA();toast('Aprobada. Informe y certificado emitidos.')};
+
+/* observatorio */
+function renderO(){var sec=[['Alimentos y bebidas',12400],['Metalmecánica',11050],['Automotriz y autopartes',9300],['Construcción',6150],['Otros',3580],['Servicios y software',3010],['Comercio',2720]],tam=[['Grande',20700],['Mediana',17890],['Pequeña',7680],['Micro',1940]];
+ $('#o-sec').innerHTML=sec.map(function(r){return hb(r[0],r[1],12400,fmt(r[1],0)+' t')}).join('');
+ $('#o-tam').innerHTML=tam.map(function(r){return hb(r[0],r[1],20700,fmt(r[1],0)+' t',SC[2])}).join('');
+ $('#o-al').innerHTML='<div>'+donut([21400,22300,4510],[SC[1],SC[2],SC[3]],'48.210','t CO₂e')+'</div>'+leg([[SC[1],'Alcance 1','44%'],[SC[2],'Alcance 2','46%'],[SC[3],'Alcance 3','9%']]);
+ $('#o-ren').innerHTML='<div>'+donut([93.2,6.8],['var(--mut)','var(--c1)'],'6,8%','renovable')+'</div>'+leg([['var(--mut)','Red','93,2%'],['var(--c1)','Renovable','6,8%']])}
+$('#o-exp').onclick=function(){toast('Exportación anonimizada (agrupa segmentos chicos)')};
+
+/* factores */
+function renderF(){$('#f-body').innerHTML=F.map(function(f,i){return '<tr><td><strong>'+esc(f.n)+'</strong></td><td><span class="chip">'+f.c+'</span></td><td class="r mono">'+fmt(f.co2,4)+'</td><td class="r mono">'+fmt(f.ch4,4)+'</td><td class="r mono">'+fmt(f.n2o,4)+'</td><td class="r mono"><strong>'+fmt(co2e(f),4)+'</strong></td><td class="sm">kg CO₂e/'+esc(f.u)+'</td><td class="sm mut">'+esc(f.s)+' · '+f.y+'</td><td style="white-space:nowrap;text-align:right"><button class="btn s" data-e="'+i+'">Editar</button> <button class="btn s d" data-d="'+i+'">Eliminar</button></td></tr>'}).join('')||'<tr><td colspan="9" class="mut">No hay factores.</td></tr>';
+ $$('[data-e]').forEach(function(b){b.onclick=function(){openF(+b.dataset.e)}});
+ $$('[data-d]').forEach(function(b){b.onclick=function(){delIdx=+b.dataset.d;$('#dd-t').textContent='Se quitará “'+F[delIdx].n+'” del catálogo.';$('#dd').showModal()}});
+ $('#gw1').value=GWP.ch4;$('#gw2').value=GWP.n2o;
+ $('#f-mix').innerHTML=MES.map(function(m,i){return '<div><span>'+m+'</span><input data-mx="'+i+'" value="'+String(MIX[i]).replace('.',',')+'" inputmode="decimal" aria-label="Factor '+m+'"></div>'}).join('');
+ $$('[data-mx]').forEach(function(x){x.onchange=function(){MIX[+x.dataset.mx]=num(x.value);pend++;pendTxt()}});
+ pendTxt()}
+function pendTxt(){$('#f-pend').textContent=pend?pend+' cambio'+(pend>1?'s':'')+' sin publicar':'Sin cambios';$('#fv-ver').textContent='v2026.'+ver}
+$('#gw1').onchange=function(){GWP.ch4=num(this.value);pend++;renderF()};$('#gw2').onchange=function(){GWP.n2o=num(this.value);pend++;renderF()};
+function openF(i){editing=i;var f=i>=0?F[i]:{n:'',c:'Combustible',co2:'',ch4:0,n2o:0,u:'',s:'',y:2026};$('#fd-t').textContent=i>=0?'Editar factor':'Nuevo factor';
+ $('#fn').value=f.n;$('#fa').value=f.c;$('#fx').value=String(f.co2).replace('.',',');$('#fh').value=String(f.ch4).replace('.',',');$('#fo').value=String(f.n2o).replace('.',',');$('#fu').value=f.u;$('#fs').value=f.s;$('#fy').value=f.y;$('#fe').hidden=true;$('#fd').showModal()}
+$('#f-new').onclick=function(){openF(-1)};
+$('#fsave').onclick=function(){var n=$('#fn').value.trim(),u=$('#fu').value.trim(),x=$('#fx').value.trim();if(!n||!u||isNaN(num(x))||!x){$('#fe').hidden=false;return}
+ var o={n:n,c:$('#fa').value,co2:num(x),ch4:num($('#fh').value),n2o:num($('#fo').value),u:u,s:$('#fs').value.trim(),y:parseInt($('#fy').value)||2026};
+ if(editing>=0){var old=F[editing].n;F[editing]=o;if(old!==n){O.forEach(function(r){if(r.f===old)r.f=n});S.forEach(function(r){if(r.f===old)r.f=n})}}else F.push(o);
+ pend++;$('#fd').close();renderF()};
+$('#dyes').onclick=function(){F.splice(delIdx,1);pend++;$('#dd').close();renderF()};
+$('#f-pub').onclick=function(){if(pend){ver++;pend=0;renderF()}};
+
+/* tour */
+var tour=null,TS=[['#t-tabs','Elegí qué cargar: luz, gas u otras fuentes. La movilidad va por encuesta.'],['#t-drop','Subí una boleta o varias mensuales. Leemos el consumo y el mes.'],['#t-tbl','Revisá cada mes. Las emisiones se calculan al instante.'],['#t-send','Cuando esté todo, enviás a validar.']];
+function endTour(){$$('.spot,.block,.tip').forEach(function(e){e.remove()});tour=null}
+function showTour(i){endTour();tour=i;var el=$(TS[i][0]);if(!el)return;el.scrollIntoView({block:'center'});
+ setTimeout(function(){var r=el.getBoundingClientRect(),sp=document.createElement('div'),bl=document.createElement('div'),tp=document.createElement('div');
+  sp.className='spot';sp.style.cssText='left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px';bl.className='block';tp.className='tip';tp.setAttribute('role','dialog');
+  tp.innerHTML='<span class="k">Paso '+(i+1)+' de '+TS.length+'</span><p>'+TS[i][1]+'</p><div class="row" style="justify-content:space-between"><button class="btn s" id="tx">Saltar</button><span class="row">'+(i?'<button class="btn s" id="tb">Atrás</button>':'')+'<button class="btn p s" id="tn">'+(i===TS.length-1?'Listo':'Siguiente')+'</button></span></div>';
+  document.body.append(bl,sp,tp);var h=tp.offsetHeight,top=r.bottom+16+h<innerHeight?r.bottom+16:Math.max(8,r.top-h-16);tp.style.top=top+'px';tp.style.left=Math.min(Math.max(8,r.left),innerWidth-tp.offsetWidth-8)+'px';
+  $('#tx').onclick=endTour;$('#tn').onclick=function(){i===TS.length-1?endTour():showTour(i+1)};if(i)$('#tb').onclick=function(){showTour(i-1)}},180)}
+function startTour(){tab=0;if(location.hash!=='#datos'){location.hash='#datos';setTimeout(function(){showTour(0)},150)}else{renderD();showTour(0)}}
+$('#tourgo').onclick=startTour;$('#tour2').onclick=startTour;$('#tourno').onclick=function(){$('#tourcard').hidden=true};
+
+/* rutas */
+var CTX={login:'pub',registro:'pub',terminos:'pub',panel:'e',datos:'e',movilidad:'e',ranking:'b',bandeja:'i',auditoria:'i',observatorio:'i',factores:'i'};
+function route(){endTour();var h=location.hash.replace('#','');if(!CTX[h])h='login';
+ if(CTX[h]==='e'||CTX[h]==='i')setRole(CTX[h]);
+ $$('.screen').forEach(function(s){s.hidden=s.id!=='s-'+h});document.body.setAttribute('data-ctx',CTX[h]==='pub'?'pub':'app');
+ $$('nav a').forEach(function(a){a.setAttribute('aria-current',a.dataset.s===h?'page':'false')});
+ ({panel:renderPanel,datos:renderD,movilidad:renderMov,ranking:renderR,bandeja:renderB,auditoria:renderA,observatorio:renderO,factores:renderF,registro:function(){rstep(1)}}[h]||function(){})();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
